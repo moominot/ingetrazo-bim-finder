@@ -19,6 +19,8 @@ El primer cop surt aquest avís, i el mòdul no funciona fins que s'accepta.
 
 **Sense clau:** **Web** obre la cerca a bimobject.com; baixa-hi el fitxer amb el teu compte gratuït i insereix-lo amb **Fitxer…**.
 
+**Amb la Biblioteca de Render Studio** (0.10.0 o posterior), el cercador surt a la seva pestanya **Models**, a «On cercar ▸ En línia: BIMobject», en lloc de tenir pestanya pròpia. Sense la Biblioteca, o amb una d'anterior, tot va a la pestanya de l'extensió.
+
 Cada objecte va a la capa de la seva categoria, dins la carpeta **Objectes BIM**, amb la seva classe IFC.
 
 ## Formats
