@@ -1,5 +1,7 @@
 # Cercador BIM (BIM Finder) per a IngeTrazo
 
+**Web de les extensions:** <https://moominot.github.io/extensions-ingetrazo/>
+
 Extensió **no oficial** que cerca al catàleg de BIMobject i col·loca els objectes al dibuix com a components.
 
 > **Descàrrec de responsabilitat.** Aquest mòdul no és oficial ni té cap relació amb BIMobject. No inclou cap model: cada usuari els baixa directament de BIMobject, sota les seves condicions d'ús. Els models i les marques són dels seus propietaris. Ets responsable de complir aquestes condicions, també si comparteixes un dibuix que en contingui. El mòdul s'ofereix sense cap garantia i pot deixar de funcionar.
