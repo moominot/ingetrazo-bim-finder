@@ -90,7 +90,9 @@ class _Row(QStyledItemDelegate):
 class FinderPanel(QWidget):
     _browse = Signal(str)                         # (the sign-in waits in a worker; the browser is opened from here)
 
-    def __init__(self, app, get=service.fetch, post=service.post_form, browse=None, persist: bool = True) -> None:
+    def __init__(self, app, get=service.fetch, post=service.post_form, browse=None, persist: bool = True,
+                 embedded: bool = False) -> None:
+        """``embedded``: inside the Library's window, whose margins and header are not ours."""
         super().__init__()
         self.app, self._get, self._post, self._persist = app, get, post, persist
         self._browse.connect(browse or (lambda url: QDesktopServices.openUrl(QUrl(url))), Qt.QueuedConnection)
@@ -103,7 +105,7 @@ class FinderPanel(QWidget):
         self._signing = self._searching = self._busy = False
 
         lay = QVBoxLayout(self)
-        lay.setContentsMargins(6, 8, 6, 6)
+        lay.setContentsMargins(*(0, 2, 0, 0) if embedded else (6, 8, 6, 6))
         lay.setSpacing(8)
         self.help = QToolButton()
         self.help.setIcon(icons.icon("help"))
@@ -111,8 +113,9 @@ class FinderPanel(QWidget):
         self.help.setAutoRaise(True)
         self.help.setToolTip(tr("What this is, and whose the objects are"))
         self.help.clicked.connect(lambda: QMessageBox.information(self, tr("BIM Finder"), tr(HELP)))
-        self.header = HeaderTools(self, [self.help])
-        lay.addWidget(self.header.own_row)
+        self.header = None if embedded else HeaderTools(self, [self.help])
+        if self.header is not None:
+            lay.addWidget(self.header.own_row)
 
         top = QWidget()
         top.setStyleSheet(flat_style())
@@ -130,6 +133,8 @@ class FinderPanel(QWidget):
         self.go.clicked.connect(self.search)
         row.addWidget(self.field, 1)
         row.addWidget(self.go)
+        if embedded:
+            row.addWidget(self.help)
         lay.addWidget(top)
 
         self.account = Card(tr("Account"), "account" if persist else "", icon="account", kind="column")
